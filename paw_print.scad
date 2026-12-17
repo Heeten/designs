@@ -16,6 +16,10 @@ pad_h = 1.4;       // green pads, above the base
 letter_h = 0.8;    // yellow W outline, above the pads
 bevel = 0.6;       // softened top edge on the pads and base
 
+hole_d = 4;        // string hole, front to back between the middle toes; 0 = none
+hole_y = 22;       // height of the hole above the middle of the paw
+hole_bevel = 0.5;  // eased rim, so the edge doesn't cut the string
+
 // Right-hand toes and the full symmetric outlines, in mm, traced from the scan.
 outline = [
     [-0.08, -31.39], [-0.97, -31.44], [-1.84, -31.57], [-2.6, -31.78], [-3.32, -32.06], [-4.11, -32.47],
@@ -156,7 +160,19 @@ module beveled(h) {
 // one solid. Separate colors just touch.
 sink = part == "all" ? 0.1 : 0;
 
-module base() beveled(base_h) polygon(outline);
+module string_hole() translate([0, hole_y, 0]) {
+    r = hole_d / 2;
+    translate([0, 0, -1]) cylinder(h = base_h + 2, r = r, $fn = 48);
+    translate([0, 0, -0.01])
+        cylinder(h = hole_bevel, r1 = r + hole_bevel, r2 = r, $fn = 48);
+    translate([0, 0, base_h - hole_bevel + 0.01])
+        cylinder(h = hole_bevel, r1 = r, r2 = r + hole_bevel, $fn = 48);
+}
+
+module base() difference() {
+    beveled(base_h) polygon(outline);
+    if (hole_d > 0) string_hole();
+}
 module pads() translate([0, 0, base_h - sink]) beveled(pad_h + sink) pads_2d();
 module letter() translate([0, 0, base_h + pad_h - sink])
     linear_extrude(letter_h + sink) letter_2d();
