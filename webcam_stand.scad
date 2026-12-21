@@ -4,8 +4,7 @@
 // through both locks the height. The camera screws onto the printed 1/4"-20
 // stud on top of the inner post. Push the camera's USB cable into the clip on
 // the back of the post: a tug on the cable then pulls low on the stand instead
-// of at the camera, so it doesn't tip. Coins or washers glued into the recess
-// under the base add weight if wanted.
+// of at the camera, so it doesn't tip.
 //
 // Height = desk to the underside of the camera (top of the inner post).
 //
@@ -22,8 +21,6 @@ $fn = 64;
 base_d = 90;
 base_h = 4;
 base_chamfer = 1.5;
-ballast_d = 60;    // recess underneath for coins/washers
-ballast_h = 2;
 
 // Outer tube
 post_w = 16;
@@ -48,9 +45,9 @@ pin_head_h = 2;
 pin_flat = 0.4;               // taken off two sides so it prints lying flat
 
 // 1/4"-20 camera stud
-stud_len = 6;
-stud_major = 6.2;             // a little under 6.35 so the camera threads on freely
-stud_minor = 5.1;
+stud_len = 4.5;               // short enough to seat fully in a shallow tripod socket
+stud_major = 6.0;             // under 6.35: the rounded flanks need room in a 1/4-20 nut
+stud_minor = 4.7;
 stud_pitch = 25.4 / 20;
 stud_chamfer = 0.5;
 
@@ -58,7 +55,7 @@ stud_chamfer = 0.5;
 cable_d = 5;                  // fits a 4-5 mm USB cable
 clip_wall = 1.6;
 clip_gap = 3.4;               // snap-in opening
-clip_z = [12, 28];            // around 20 mm above the desk
+clip_z = [base_h, 28];        // from the base top, so it prints without supports
 
 // A horizontal hole along x, centred on the origin, with a pointed top so it
 // prints without sagging.
@@ -101,7 +98,6 @@ module base_part() {
             cable_clip();
         }
         translate([-bore / 2, -bore / 2, base_h]) cube([bore, bore, post_top]);
-        translate([0, 0, -0.01]) cylinder(d = ballast_d, h = ballast_h + 0.01);
         translate([0, 0, pin_z]) hole_profile(pin_hole_d, post_w + 2);
     }
 }

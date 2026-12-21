@@ -5,7 +5,7 @@ import os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCAD = os.path.join(HERE, "..", "webcam_stand.scad")
 TOL = 0.3
-STUD_LEN = 6
+STUD_LEN = 4.5
 failures = []
 
 
@@ -63,7 +63,9 @@ else:
     else:
         check(bbc[0][1] < -8, f"clip does not stick out behind the post (y min {bbc[0][1]:.2f})")
         check(bbc[1][1] <= -8 + TOL, f"clip reaches the front of the post (y max {bbc[1][1]:.2f})")
-        check(bbc[0][2] >= 10 - TOL and bbc[1][2] <= 30 + TOL, f"clip z {bbc[0][2]:.2f}..{bbc[1][2]:.2f} not within 10..30")
+        # must start on the base top so it prints without supports
+        check(near(bbc[0][2], 4), f"clip starts at z {bbc[0][2]:.2f}, not on the base top (4)")
+        check(bbc[1][2] >= 20 and bbc[1][2] <= 30 + TOL, f"clip top {bbc[1][2]:.2f} not within 20..30")
 
 # Inner post (with stud once Task 2 adds it)
 bb, n, label, err = render("inner")
@@ -77,7 +79,8 @@ bb, n, label, err = render("stud")
 if bb is None:
     failures.append(f"stud did not render: {err}")
 else:
-    check(span(bb, 0) <= 6.3 and span(bb, 1) <= 6.3, f"stud wider than 6.3: {span(bb,0):.2f}")
+    # 6.0 major so the sinusoidal flanks clear a 1/4-20 UNC-2B nut
+    check(span(bb, 0) <= 6.0 + 0.05 and span(bb, 1) <= 6.0 + 0.05, f"stud wider than 6.0: {span(bb,0):.2f}")
     check(near(span(bb, 2), STUD_LEN), f"stud length {span(bb,2):.2f} != {STUD_LEN}")
 
 # Pin

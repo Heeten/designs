@@ -18,15 +18,16 @@ while staying stable. The webcam has a 1/4"-20 tripod hole underneath.
 ## Design (proposed dimensions, all mm)
 - **Height** is measured desk → top of the inner post (the camera's underside).
 - **Base**: round plate Ø90, 4 thick, chamfered top edge. Shallow recess under it
-  (Ø60 × 2) for optional coins/washers as ballast.
+  (Ø60 × 2) for optional coins/washers as ballast. *Dropped in build: its 60 mm
+  ceiling bridge would sag; the cable clip handles tipping.*
 - **Outer post**: 16 × 16 square tube, 2 walls, fused to the base centre,
   top at z = 90. One Ø4.4 cross hole at z = 85.
 - **Inner post**: 11.6 × 11.6 solid square (0.2 clearance per side in a 12 bore),
   95 long. Ø4.4 cross holes at 15, 25, 35, 45, 55, 65 below its top → heights
   100, 110, 120, 130, 140, 150. At 150 it still overlaps the tube by 35.
-- **Camera mount**: 1/4"-20 male thread stud, ~6 long, on top of the inner post,
+- **Camera mount**: 1/4"-20 male thread stud, 4.5 long (shortened for shallow Logitech sockets), major Ø6.0, on top of the inner post,
   modelled in the .scad with a simple thread module (no external library).
-- **Cable clip**: open hook on the back of the outer post, ~20 above the desk,
+- **Cable clip**: open hook on the back of the outer post, from the base top (z 4) to z 28,
   sized for a ~4–5 USB cable, so cable tugs act low (base stays Ø90; at 150 the
   stand tips at ~40 g sideways at the camera without it).
 - **Pin**: Ø4 × 22 with a Ø8 head, so it fits through the 16 mm post with a little left over to grip.
