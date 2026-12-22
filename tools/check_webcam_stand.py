@@ -106,13 +106,14 @@ for h in range(150, 201, 10):
 bb, n, label, err = render("assembled", height=155, check_align=True)
 check(bb is None or n == 0, "holes line up at 155, which is between settings")
 
-# Reprint plate: inner post upright plus a cooling tower at least as tall
+# Reprint plate: two inner posts upright
 bb, n, label, err = render("inner_print")
 if bb is None:
     failures.append(f"inner_print did not render: {err}")
 else:
     check(near(bb[0][2], 0) and near(bb[1][2], INNER_LEN + STUD_LEN), f"inner_print z {bb[0][2]:.2f}..{bb[1][2]:.2f}")
-    check(span(bb, 0) > 25, f"inner_print has no tower beside the post (x span {span(bb,0):.2f})")
+    # two identical posts 20 apart: each one gives the other's stud time to cool
+    check(near(span(bb, 0), 20 + 11.6) and near(span(bb, 1), 11.6), f"inner_print is not two posts side by side ({span(bb,0):.2f} x {span(bb,1):.2f})")
     check(span(bb, 0) < 60 and span(bb, 1) < 60, "inner_print plate too spread out")
 
 if failures:

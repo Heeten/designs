@@ -43,5 +43,6 @@ Exact chamfers/fillets, thread tolerance tuning, and part layout on the plate.
 The first print's stud failed (tiny layers on a tall thin post overheated).
 - Height range is now 150–200 (existing base reused; the 90 tube allows ~50 travel).
 - Inner post 145 long, holes 65–115 below its top; 35 still in the tube at 200.
-- Reprint plate `webcam_stand_inner.stl`: post + hollow 15×15 cooling tower.
+- Reprint plate `webcam_stand_inner.stl`: two posts side by side (each cools the
+  other's stud; Bambu Studio can't park the nozzle for min layer time).
   Slice with fan 100%, min layer time 10 s, 0.12 layers near the top, 5 mm brim.

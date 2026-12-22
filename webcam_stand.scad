@@ -12,10 +12,11 @@
 // pin lying flat (its sides are flattened for that).
 //
 // The inner post on its own (part = "inner_print", webcam_stand_inner.stl)
-// stands next to a hollow cooling tower: the tower gives each tiny stud layer
-// time to cool before the next one goes on. Slicer settings for that plate:
-// part-cooling fan 100%, minimum layer time 10 s, 0.12 mm layers (at least for
-// the top 10 mm), a 5 mm brim on both. PETG holds a thread better than PLA.
+// prints as two posts side by side: while the nozzle works on one, the other's
+// stud cools. (Bambu Studio can only slow down for minimum layer time, not
+// park the nozzle, so a lone 6 mm stud overheats.) Slicer settings for that
+// plate: part-cooling and aux fan 100%, layer time 10 s, 0.12 mm layers (at
+// least for the top 10 mm), a 5 mm brim on both. The second post is a spare. PETG holds a thread better than PLA.
 // Screw the camera on gently; a 1/4"-20 die cleans up a rough thread.
 
 part = "all";      // "all", "base", "inner", "inner_print", "pin", "assembled"; "clip", "stud" for checks
@@ -175,12 +176,8 @@ else if (part == "clip") cable_clip();
 else if (part == "stud") quarter20_stud();
 else if (part == "inner") translate([0, 0, inner_len]) inner_part();
 else if (part == "inner_print") {
-    translate([0, 0, inner_len]) inner_part();
-    // hollow cooling tower, as tall as the post and stud
-    translate([20, 0, 0]) difference() {
-        translate([-7.5, -7.5, 0]) cube([15, 15, inner_len + stud_len]);
-        translate([-6.3, -6.3, -1]) cube([12.6, 12.6, inner_len + stud_len + 2]);
-    }
+    // two posts: while the nozzle is on one, the other's stud cools
+    for (x = [0, 20]) translate([x, 0, inner_len]) inner_part();
 }
 else if (part == "pin") translate([0, 0, pin_d / 2 - pin_flat]) pin_part();
 else if (part == "assembled") { if (check_align) alignment(); else assembled(); }
