@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCAD = os.path.join(HERE, "..", "webcam_stand.scad")
 TOL = 0.3
 STUD_LEN = 4.5
+INNER_LEN = 145   # reaches 200 with 35 mm still in the tube; bottom clears the base at 150
 failures = []
 
 
@@ -73,7 +74,7 @@ if bb is None:
     failures.append(f"inner did not render: {err}")
 else:
     check(near(span(bb, 0), 11.6) and near(span(bb, 1), 11.6), f"inner xy {span(bb,0):.2f}x{span(bb,1):.2f} != 11.6")
-    check(near(span(bb, 2), 95 + STUD_LEN), f"inner z span {span(bb,2):.2f} != {95 + STUD_LEN}")
+    check(near(span(bb, 2), INNER_LEN + STUD_LEN), f"inner z span {span(bb,2):.2f} != {INNER_LEN + STUD_LEN}")
 
 bb, n, label, err = render("stud")
 if bb is None:
@@ -93,7 +94,7 @@ else:
     check(spans[1] <= 8 + TOL, f"pin head wider than 8: {spans[1]:.2f}")
 
 # Holes line up at every height
-for h in range(100, 151, 10):
+for h in range(150, 201, 10):
     bb, n, label, err = render("assembled", height=h, check_align=True)
     check(bb is not None and n > 0, f"pin holes do not line up at height {h}")
     if bb is not None:
@@ -102,8 +103,17 @@ for h in range(100, 151, 10):
     check(bb is not None and near(bb[1][2], h + STUD_LEN), f"assembled top != height+stud at {h}")
 
 # A height between the holes must not line up
-bb, n, label, err = render("assembled", height=105, check_align=True)
-check(bb is None or n == 0, "holes line up at 105, which is between settings")
+bb, n, label, err = render("assembled", height=155, check_align=True)
+check(bb is None or n == 0, "holes line up at 155, which is between settings")
+
+# Reprint plate: inner post upright plus a cooling tower at least as tall
+bb, n, label, err = render("inner_print")
+if bb is None:
+    failures.append(f"inner_print did not render: {err}")
+else:
+    check(near(bb[0][2], 0) and near(bb[1][2], INNER_LEN + STUD_LEN), f"inner_print z {bb[0][2]:.2f}..{bb[1][2]:.2f}")
+    check(span(bb, 0) > 25, f"inner_print has no tower beside the post (x span {span(bb,0):.2f})")
+    check(span(bb, 0) < 60 and span(bb, 1) < 60, "inner_print plate too spread out")
 
 if failures:
     print("FAIL")

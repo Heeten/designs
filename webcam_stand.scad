@@ -1,4 +1,4 @@
-// Webcam stand: holds a webcam 100-150 mm above the desk in 10 mm steps.
+// Webcam stand: holds a webcam 150-200 mm above the desk in 10 mm steps.
 //
 // A square inner post slides in a square tube on a flat round base, and a pin
 // through both locks the height. The camera screws onto the printed 1/4"-20
@@ -10,9 +10,16 @@
 //
 // Print with no supports: base + tube upright, inner post upright (stud up),
 // pin lying flat (its sides are flattened for that).
+//
+// The inner post on its own (part = "inner_print", webcam_stand_inner.stl)
+// stands next to a hollow cooling tower: the tower gives each tiny stud layer
+// time to cool before the next one goes on. Slicer settings for that plate:
+// part-cooling fan 100%, minimum layer time 10 s, 0.12 mm layers (at least for
+// the top 10 mm), a 5 mm brim on both. PETG holds a thread better than PLA.
+// Screw the camera on gently; a 1/4"-20 die cleans up a rough thread.
 
-part = "all";      // "all", "base", "inner", "pin", "assembled"; "clip", "stud" for checks
-height = 150;      // camera height for "assembled": 100, 110, ... 150
+part = "all";      // "all", "base", "inner", "inner_print", "pin", "assembled"; "clip", "stud" for checks
+height = 200;      // camera height for "assembled": 150, 160, ... 200
 check_align = false; // with "assembled": show only where the pin holes' axes meet
 
 $fn = 64;
@@ -32,9 +39,11 @@ pin_z = 85;                   // tube's pin hole, above the desk
 // Inner post
 clearance = 0.2;              // per side
 inner_w = bore - 2 * clearance;   // 11.6
-inner_len = 95;
+heights = [150, 160, 170, 180, 190, 200];
+min_overlap = 35;             // post length kept inside the tube at the top setting
+inner_len = max(heights) - post_top + min_overlap;   // 145
 inner_chamfer = 0.4;          // bottom edge, so it starts into the tube easily
-hole_offsets = [15, 25, 35, 45, 55, 65];   // below the top -> heights 100..150
+hole_offsets = [for (h = heights) h - pin_z];   // below the top: 65 .. 115
 
 // Pin
 pin_hole_d = 4.4;
@@ -165,6 +174,14 @@ if (part == "base") base_part();
 else if (part == "clip") cable_clip();
 else if (part == "stud") quarter20_stud();
 else if (part == "inner") translate([0, 0, inner_len]) inner_part();
+else if (part == "inner_print") {
+    translate([0, 0, inner_len]) inner_part();
+    // hollow cooling tower, as tall as the post and stud
+    translate([20, 0, 0]) difference() {
+        translate([-7.5, -7.5, 0]) cube([15, 15, inner_len + stud_len]);
+        translate([-6.3, -6.3, -1]) cube([12.6, 12.6, inner_len + stud_len + 2]);
+    }
+}
 else if (part == "pin") translate([0, 0, pin_d / 2 - pin_flat]) pin_part();
 else if (part == "assembled") { if (check_align) alignment(); else assembled(); }
 else if (part == "all") {
