@@ -22,7 +22,7 @@ staple_extra = 1.5;    // room for staple crown + folded legs, both sides togeth
 
 // Spine
 stack = sheets * sheet_t;          // 2.3
-lip_gap = 2.0;                     // from the fit test: 1.9 was slightly too tight
+lip_gap = 2.1;                     // from the fit tests: 1.9 was slightly too tight
 wall = 1.2;                        // sides; thin so they flex
 back = 1.6;
 grip = 1.5;                        // height of the gripping part of the lips
