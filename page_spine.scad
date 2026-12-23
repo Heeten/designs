@@ -17,12 +17,12 @@ part = "spine";        // "spine" or "fit"
 sheets = 23;
 sheet_t = 0.1;         // ordinary 20 lb copy paper
 page_h = 279.4;        // 11 in
-staple_reach = 10;     // paper edge to the far side of the staples: MEASURE
+staple_reach = 8.5;    // paper edge to the far side of the staples
 staple_extra = 1.5;    // room for staple crown + folded legs, both sides together
 
 // Spine
 stack = sheets * sheet_t;          // 2.3
-lip_gap = stack - 0.1;             // 2.2: a light squeeze
+lip_gap = 2.0;                     // from the fit test: 1.9 was slightly too tight
 wall = 1.2;                        // sides; thin so they flex
 back = 1.6;
 grip = 1.5;                        // height of the gripping part of the lips
